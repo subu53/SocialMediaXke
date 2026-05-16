@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Builder Agent — @EsubuMedia</title>
+    <meta name="description" content="Algorithm-hacking content engine for X/Twitter growth">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🇰🇪</div>
+            <div class="brand-text">
+                <span class="brand-name">SOVEREIGN</span>
+                <span class="brand-sub">BUILDER AGENT</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link active" data-page="dashboard" id="nav-dashboard">
+                <span class="nav-icon">◉</span>
+                <span>Command Center</span>
+            </button>
+            <button class="nav-link" data-page="forge" id="nav-forge">
+                <span class="nav-icon">⚒</span>
+                <span>The Forge</span>
+            </button>
+            <button class="nav-link" data-page="replies" id="nav-replies">
+                <span class="nav-icon">⚡</span>
+                <span>Reply Engine</span>
+            </button>
+            <button class="nav-link" data-page="scorer" id="nav-scorer">
+                <span class="nav-icon">◎</span>
+                <span>Algorithm Scorer</span>
+            </button>
+            <button class="nav-link" data-page="targets" id="nav-targets">
+                <span class="nav-icon">🎯</span>
+                <span>Target Accounts</span>
+            </button>
+            <button class="nav-link" data-page="settings" id="nav-settings">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="account-badge">
+                <div class="account-avatar">E</div>
+                <div class="account-info">
+                    <span class="account-name">@EsubuMedia</span>
+                    <span class="account-status">Premium ✓</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+
+        <!-- PAGE: Command Center / Dashboard -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h1>Command Center</h1>
+                <p class="page-subtitle">60-Day Monetization Mission Control</p>
+            </div>
+
+            <div class="countdown-bar">
+                <div class="countdown-label">DAYS REMAINING</div>
+                <div class="countdown-number" id="countdownDays">60</div>
+                <div class="countdown-progress">
+                    <div class="countdown-fill" id="countdownFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card metric-primary">
+                    <div class="metric-label">Impressions Target</div>
+                    <div class="metric-value">5,000,000</div>
+                    <div class="metric-sub">Rolling 3 months</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Current (4-week)</div>
+                    <div class="metric-value" id="currentImpressions">276,532</div>
+                    <div class="metric-sub">~9,876/day avg</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Daily Target</div>
+                    <div class="metric-value">83,334</div>
+                    <div class="metric-sub">8.4x current rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Growth Needed</div>
+                    <div class="metric-value accent-red">8.4×</div>
+                    <div class="metric-sub">from baseline</div>
+                </div>
+            </div>
+
+            <div class="daily-tracker">
+                <h2>Today's Operations</h2>
+                <div class="tracker-grid">
+                    <div class="tracker-item">
+                        <div class="tracker-ring" id="postsRing">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="ring-bg"/><circle cx="50" cy="50" r="45" class="ring-fill" id="postsRingFill"/></svg>
+                            <span class="ring-value" id="postsCount">0/5</span>
+                        </div>
+                        <span class="tracker-label">Posts</span>
+                    </div>
+                    <div class="tracker-item">
+                        <div class="tracker-ring">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="ring-bg"/><circle cx="50" cy="50" r="45" class="ring-fill" id="repliesRingFill"/></svg>
+                            <span class="ring-value" id="repliesCount">0/20</span>
+                        </div>
+                        <span class="tracker-label">Replies</span>
+                    </div>
+                    <div class="tracker-item">
+                        <div class="tracker-ring">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="ring-bg"/><circle cx="50" cy="50" r="45" class="ring-fill" id="engagementsRingFill"/></svg>
+                            <span class="ring-value" id="engagementsCount">0</span>
+                        </div>
+                        <span class="tracker-label">Engagements</span>
+                    </div>
+                </div>
+                <div class="tracker-actions">
+                    <button class="btn btn-sm" onclick="app.incrementPost()">+ Post</button>
+                    <button class="btn btn-sm" onclick="app.incrementReply()">+ Reply</button>
+                    <button class="btn btn-sm btn-ghost" onclick="app.resetDaily()">Reset Day</button>
+                </div>
+            </div>
+
+            <div class="algorithm-cheatsheet">
+                <h2>Algorithm Weight Reference</h2>
+                <div class="weight-bars">
+                    <div class="weight-row"><span class="weight-label">Author Reply Thread</span><div class="weight-bar"><div class="weight-fill" style="width:100%"></div></div><span class="weight-val">150×</span></div>
+                    <div class="weight-row"><span class="weight-label">Reply</span><div class="weight-bar"><div class="weight-fill" style="width:18%"></div></div><span class="weight-val">27×</span></div>
+                    <div class="weight-row"><span class="weight-label">Repost</span><div class="weight-bar"><div class="weight-fill" style="width:13%"></div></div><span class="weight-val">20×</span></div>
+                    <div class="weight-row"><span class="weight-label">Quote Tweet</span><div class="weight-bar"><div class="weight-fill" style="width:12%"></div></div><span class="weight-val">18×</span></div>
+                    <div class="weight-row"><span class="weight-label">Bookmark</span><div class="weight-bar"><div class="weight-fill" style="width:10%"></div></div><span class="weight-val">15×</span></div>
+                    <div class="weight-row"><span class="weight-label">Profile Click</span><div class="weight-bar"><div class="weight-fill" style="width:8%"></div></div><span class="weight-val">12×</span></div>
+                    <div class="weight-row"><span class="weight-label">Dwell (2+ min)</span><div class="weight-bar"><div class="weight-fill" style="width:5.3%"></div></div><span class="weight-val">8×</span></div>
+                    <div class="weight-row"><span class="weight-label">Like</span><div class="weight-bar"><div class="weight-fill" style="width:0.7%"></div></div><span class="weight-val">1×</span></div>
+                    <div class="weight-row negative"><span class="weight-label">Block/Mute</span><div class="weight-bar"><div class="weight-fill-neg" style="width:50%"></div></div><span class="weight-val">-74×</span></div>
+                    <div class="weight-row negative"><span class="weight-label">Report</span><div class="weight-bar"><div class="weight-fill-neg" style="width:100%"></div></div><span class="weight-val">-369×</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: The Forge -->
+        <section class="page" id="page-forge">
+            <div class="page-header">
+                <h1>The Forge</h1>
+                <p class="page-subtitle">Craft algorithm-optimized Strikes from raw stimuli</p>
+            </div>
+
+            <div class="forge-layout">
+                <div class="forge-input-panel">
+                    <div class="panel-header">
+                        <h3>1. Ingest Stimulus</h3>
+                    </div>
+                    <textarea id="forgeInput" class="forge-textarea" placeholder="Paste the viral tweet, news headline, or cultural stimulus here..."></textarea>
+
+                    <div class="panel-header"><h3>2. Classification</h3></div>
+                    <div class="category-chips" id="categoryChips">
+                        <button class="chip active" data-cat="economic">💰 Economic Extraction</button>
+                        <button class="chip" data-cat="digital">🎭 Digital Culture</button>
+                        <button class="chip" data-cat="political">🏛️ Political Theater</button>
+                        <button class="chip" data-cat="business">🏗️ Foundational Business</button>
+                        <button class="chip" data-cat="mental">🧠 Shared Madness</button>
+                        <button class="chip" data-cat="african">🇰🇪 African Sovereignty</button>
+                    </div>
+
+                    <div class="panel-header"><h3>3. Framework Lens</h3></div>
+                    <div class="framework-select" id="frameworkSelect">
+                        <button class="framework-btn active" data-fw="tenant">Tenant vs. Landlord</button>
+                        <button class="framework-btn" data-fw="math">Math vs. Emotion</button>
+                        <button class="framework-btn" data-fw="matrix">The Matrix / OS</button>
+                        <button class="framework-btn" data-fw="empathy">Shared Madness</button>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" id="forgeBtn" onclick="forge.generate()">
+                        ⚒ FORGE THE STRIKE
+                    </button>
+                </div>
+
+                <div class="forge-output-panel" id="forgeOutput">
+                    <div class="panel-header">
+                        <h3>4. Strike Blueprint</h3>
+                        <span class="badge" id="outputType">POST</span>
+                    </div>
+
+                    <div class="blueprint-section">
+                        <label>KILL SHOT OPENER (pick one):</label>
+                        <div id="killShots" class="kill-shots"></div>
+                    </div>
+
+                    <div class="blueprint-section">
+                        <label>STRUCTURAL EXPANSION:</label>
+                        <div id="expansion" class="expansion-text"></div>
+                    </div>
+
+                    <div class="blueprint-section">
+                        <label>NPC COUNTER-ARGUMENT TO DISMANTLE:</label>
+                        <div id="counterArg" class="counter-arg"></div>
+                    </div>
+
+                    <div class="blueprint-section">
+                        <label>SIGNATURE OPTIONS:</label>
+                        <div id="signatures" class="signatures"></div>
+                    </div>
+
+                    <div class="panel-header" style="margin-top:24px"><h3>5. Draft Your Strike</h3></div>
+                    <textarea id="draftArea" class="forge-textarea draft-area" placeholder="Write your final Strike here using the blueprint above..."></textarea>
+                    <div class="draft-meta">
+                        <span id="charCount" class="char-count">0 / 280</span>
+                        <span id="charStatus" class="char-status">—</span>
+                        <div class="draft-actions">
+                            <button class="btn btn-sm" onclick="forge.copyDraft()">📋 Copy</button>
+                            <button class="btn btn-sm btn-primary" onclick="forge.scoreDraft()">◎ Score It</button>
+                        </div>
+                    </div>
+                    <div id="hedgeWarnings" class="hedge-warnings"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: Reply Engine -->
+        <section class="page" id="page-replies">
+            <div class="page-header">
+                <h1>Reply Engine</h1>
+                <p class="page-subtitle">Craft strategic replies to viral threads for Phoenix amplification</p>
+            </div>
+
+            <div class="reply-layout">
+                <div class="reply-input-area">
+                    <label>Paste the tweet you're replying to:</label>
+                    <textarea id="replyTarget" class="forge-textarea" placeholder="Paste the viral tweet text here..."></textarea>
+                    <div class="reply-meta-row">
+                        <div class="meta-field">
+                            <label>Author followers (est.):</label>
+                            <input type="text" id="authorFollowers" placeholder="e.g. 50K" class="input-sm">
+                        </div>
+                        <div class="meta-field">
+                            <label>Tweet age:</label>
+                            <select id="tweetAge" class="input-sm">
+                                <option value="fresh">< 30 min ⚡ OPTIMAL</option>
+                                <option value="warm">30 min - 2 hrs</option>
+                                <option value="old">2+ hrs (reduced impact)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg" onclick="forge.generateReply()">⚡ GENERATE REPLY STRIKES</button>
+                </div>
+
+                <div id="replyOutput" class="reply-output">
+                    <div class="empty-state">
+                        <span class="empty-icon">⚡</span>
+                        <p>Paste a viral tweet above and generate strategic replies</p>
+                        <p class="empty-sub">Target tweets from accounts with 10K-500K followers, posted within 30 minutes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: Algorithm Scorer -->
+        <section class="page" id="page-scorer">
+            <div class="page-header">
+                <h1>Algorithm Scorer</h1>
+                <p class="page-subtitle">Predict how Phoenix will rank your content</p>
+            </div>
+
+            <div class="scorer-layout">
+                <textarea id="scorerInput" class="forge-textarea" placeholder="Paste your draft post or reply here to score it against the X algorithm..."></textarea>
+                <button class="btn btn-primary btn-lg" onclick="scorer.analyze()">◎ ANALYZE SCORE</button>
+
+                <div id="scorerResults" class="scorer-results">
+                    <div class="empty-state">
+                        <span class="empty-icon">◎</span>
+                        <p>Paste your content above and hit Analyze</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: Target Accounts -->
+        <section class="page" id="page-targets">
+            <div class="page-header">
+                <h1>Target Accounts</h1>
+                <p class="page-subtitle">High-engagement accounts to reply to for Phoenix distribution</p>
+            </div>
+
+            <div class="targets-info">
+                <div class="info-card">
+                    <h3>🎯 Targeting Criteria</h3>
+                    <ul>
+                        <li>10K–500K followers with <strong>high engagement rate (>2%)</strong></li>
+                        <li>Active in: Tech, African Business, Finance, Education, Digital Sovereignty</li>
+                        <li>Post frequently (3+ posts/day) — more reply opportunities</li>
+                        <li>Respond to replies — triggers Author-Engaged Reply (150× boost)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="targets-list" id="targetsList">
+                <div class="target-card" data-handle="@TechCabal">
+                    <div class="target-header"><span class="target-handle">@TechCabal</span><span class="target-badge">Tech/Africa</span></div>
+                    <div class="target-stats">High engagement • Frequent posting • Replies to comments</div>
+                </div>
+                <div class="target-card" data-handle="@DavidSacks">
+                    <div class="target-header"><span class="target-handle">@DavidSacks</span><span class="target-badge">Tech/Business</span></div>
+                    <div class="target-stats">Massive reach • Active threads • Business commentary</div>
+                </div>
+                <div class="target-card" data-handle="@theaboringshow">
+                    <div class="target-header"><span class="target-handle">@Damaboringshow</span><span class="target-badge">Kenya/Culture</span></div>
+                    <div class="target-stats">Kenyan audience • Viral potential • Cultural commentary</div>
+                </div>
+                <div class="target-card" data-handle="@sahaboreholes">
+                    <div class="target-header"><span class="target-handle">@Bonifacemwangi</span><span class="target-badge">Kenya/Activism</span></div>
+                    <div class="target-stats">High engagement • Controversial threads • Massive reply chains</div>
+                </div>
+            </div>
+            <div class="add-target">
+                <input type="text" id="newTargetHandle" placeholder="@handle" class="input-sm">
+                <input type="text" id="newTargetNiche" placeholder="Niche" class="input-sm">
+                <button class="btn btn-sm btn-primary" onclick="app.addTarget()">+ Add Target</button>
+            </div>
+        </section>
+
+        <!-- PAGE: Settings -->
+        <section class="page" id="page-settings">
+            <div class="page-header">
+                <h1>Settings</h1>
+                <p class="page-subtitle">Configure your Sovereign Builder Agent</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>🔑 X API Credentials</h3>
+                    <p class="settings-note">Stored locally in your browser only. Never sent anywhere except X's API.</p>
+                    <div class="setting-field">
+                        <label>Bearer Token</label>
+                        <input type="password" id="bearerToken" class="input-full" placeholder="Enter Bearer Token">
+                    </div>
+                    <div class="setting-field">
+                        <label>API Key</label>
+                        <input type="password" id="apiKey" class="input-full" placeholder="Enter API Key">
+                    </div>
+                    <div class="setting-field">
+                        <label>API Key Secret</label>
+                        <input type="password" id="apiKeySecret" class="input-full" placeholder="Enter API Key Secret">
+                    </div>
+                    <button class="btn btn-primary" onclick="app.saveApiKeys()">Save Credentials</button>
+                </div>
+
+                <div class="settings-card">
+                    <h3>📅 Mission Timeline</h3>
+                    <div class="setting-field">
+                        <label>Mission Start Date</label>
+                        <input type="date" id="missionStart" class="input-full">
+                    </div>
+                    <div class="setting-field">
+                        <label>Mission Duration (days)</label>
+                        <input type="number" id="missionDuration" class="input-full" value="60">
+                    </div>
+                    <button class="btn btn-primary" onclick="app.saveMission()">Save Mission</button>
+                </div>
+
+                <div class="settings-card">
+                    <h3>📊 Update Analytics</h3>
+                    <div class="setting-field">
+                        <label>Current 4-week Impressions</label>
+                        <input type="number" id="weeklyImpressions" class="input-full" value="276532">
+                    </div>
+                    <button class="btn btn-primary" onclick="app.saveAnalytics()">Update</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/templates.js"></script>
+    <script src="js/scorer.js"></script>
+    <script src="js/forge.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
