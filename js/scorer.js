@@ -1,4 +1,4 @@
-// ===== ALGORITHM SCORER =====
+// ===== XACCELERATOR SCORER =====
 const scorer = {
   analyze() {
     const text = document.getElementById('scorerInput').value.trim();
@@ -139,7 +139,7 @@ const scorer = {
     document.getElementById('scorerResults').innerHTML = `
       <div class="score-overall">
         <div class="score-number" style="color:${gradeColor}">${overall}</div>
-        <div class="score-label">ALGORITHM SCORE</div>
+        <div class="score-label">XACCELERATOR SCORE</div>
         <div class="score-grade" style="color:${gradeColor}">${grade}</div>
       </div>
       <div class="score-dimensions">
